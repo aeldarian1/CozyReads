@@ -29,8 +29,8 @@ const openSans = Open_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "CozyReads",
-  description: "Your personal book collection manager",
+  title: "Libris — Personal Library & Reading Analytics",
+  description: "Personal library manager, interactive 3D bookshelf, and reading analytics platform",
 };
 
 export const viewport: Viewport = {

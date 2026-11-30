@@ -75,7 +75,7 @@ export function ModernNavigation({
             }}
           >
             <BookOpen className="w-8 h-8" style={{ color: 'var(--warm-brown)' }} strokeWidth={2.5} />
-            CozyReads
+            Libris
           </h1>
         </div>
 
@@ -217,7 +217,7 @@ export function ModernNavigation({
             }}
           >
             <BookOpen className="w-6 h-6" style={{ color: 'var(--warm-brown)' }} strokeWidth={2.5} />
-            CozyReads
+            Libris
           </h1>
 
           <div className="flex items-center gap-2">

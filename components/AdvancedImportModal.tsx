@@ -683,7 +683,7 @@ export function AdvancedImportModal({
                       Create Collections from Shelves
                     </div>
                     <div className="text-sm text-gray-600">
-                      Convert your custom shelves into CozyReads collections
+                      Convert your custom shelves into Libris collections
                     </div>
                   </div>
                 </label>

@@ -3,11 +3,11 @@ version: '3.8'
 services:
   db:
     image: postgres:16-alpine
-    container_name: cozyreads-db
+    container_name: libris-db
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: cozyreads
+      POSTGRES_DB: libris
     ports:
       - "5432:5432"
     volumes:
@@ -22,9 +22,9 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: cozyreads-app
+    container_name: libris-app
     environment:
-      DATABASE_URL: postgresql://postgres:postgres@db:5432/cozyreads
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/libris
       NODE_ENV: development
       NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}
       CLERK_SECRET_KEY: ${CLERK_SECRET_KEY}

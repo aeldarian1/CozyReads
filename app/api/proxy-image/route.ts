@@ -48,7 +48,7 @@ export async function GET(request: NextRequest) {
     // Fetch the image
     const response = await fetch(imageUrl, {
       headers: {
-        'User-Agent': 'CozyReads/1.0',
+        'User-Agent': 'Libris/1.0',
       },
     });
 

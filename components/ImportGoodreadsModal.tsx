@@ -425,7 +425,7 @@ export function ImportGoodreadsModal({
                       Create collections from shelves
                     </p>
                     <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-                      Convert your Goodreads custom shelves into CozyReads collections
+                      Convert your Goodreads custom shelves into Libris collections
                     </p>
                   </div>
                 </label>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Libris — Personal Library &amp; Reading Analytics</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%238b5a2b'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Georgia,serif' font-size='22'%3EL%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">L</div>
+        <div>
+          <div class="brand-title">Libris</div>
+          <div class="brand-sub">Personal Library · Bookshelf · Reading Analytics</div>
+        </div>
+      </div>
+
+      <nav class="tab-nav" role="tablist">
+        <button class="tab-btn active" data-tab="library" role="tab" aria-selected="true">Library &amp; Shelf</button>
+        <button class="tab-btn" data-tab="analytics" role="tab" aria-selected="false">Analytics &amp; Goals</button>
+        <button class="tab-btn" data-tab="quotes" role="tab" aria-selected="false">Quotes &amp; Notes</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="themeToggle" class="icon-btn" title="Toggle light/dark theme" aria-label="Toggle theme">◐</button>
+        <button id="openAddBookBtn" class="btn-primary">+ Add Book</button>
+        <a href="https://github.com/aeldarian1/libris" target="_blank" rel="noopener noreferrer" class="btn-ghost">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="demo-strip">
+      <span><strong>Interactive Live Demo:</strong> Explore the bookshelf, edit reading progress, add books with live ISBN-10/13 checksum &amp; genre normalization, and inspect analytics. Changes persist locally in your browser.</span>
+      <button id="resetDemoBtn" class="link-btn">Reset Demo Data</button>
+    </div>
+
+    <!-- TAB 1: LIBRARY & BOOKSHELF -->
+    <section id="tab-library" class="tab-panel active">
+      <div class="kpi-row" id="libraryKpis"></div>
+
+      <div class="toolbar card">
+        <div class="search-wrap">
+          <input id="searchInput" type="search" placeholder="Search by title, author, series, or ISBN..." spellcheck="false" />
+        </div>
+        <div class="filter-pills" id="statusFilters">
+          <button class="pill active" data-status="all">All</button>
+          <button class="pill" data-status="Currently Reading">Currently Reading</button>
+          <button class="pill" data-status="Finished">Finished</button>
+          <button class="pill" data-status="Want to Read">Want to Read</button>
+        </div>
+        <select id="genreFilter" class="select-input" aria-label="Filter by genre">
+          <option value="all">All Genres</option>
+        </select>
+        <div class="view-toggle" role="group" aria-label="Display mode">
+          <button class="view-btn active" data-view="shelf">Shelf</button>
+          <button class="view-btn" data-view="grid">Grid</button>
+        </div>
+      </div>
+
+      <!-- BOOKSHELF SPINE VIEW -->
+      <div id="shelfView" class="shelf-stage card">
+        <div class="shelf-header">
+          <div>
+            <h2>Interactive Bookshelf</h2>
+            <p class="muted">Hover a spine to pull it forward · click any volume to open details, update progress, or add quotes.</p>
+          </div>
+          <span id="shelfCount" class="mono-badge"></span>
+        </div>
+        <div id="shelfRows" class="shelf-rows"></div>
+      </div>
+
+      <!-- COVER GRID VIEW -->
+      <div id="gridView" class="book-grid hidden"></div>
+    </section>
+
+    <!-- TAB 2: ANALYTICS & GOALS -->
+    <section id="tab-analytics" class="tab-panel">
+      <div class="analytics-grid">
+        <div class="card goal-card">
+          <div class="kicker">2026 Reading Goal</div>
+          <div class="goal-head">
+            <h2 id="goalHeadline">0 / 24 books finished</h2>
+            <div class="goal-controls">
+              <label for="goalTargetInput" class="muted">Target:</label>
+              <input id="goalTargetInput" type="number" min="1" max="365" value="24" class="goal-input" />
+            </div>
+          </div>
+          <div class="progress-track lg">
+            <div id="goalBar" class="progress-fill"></div>
+          </div>
+          <p id="goalSubtext" class="muted"></p>
+        </div>
+
+        <div class="card streak-card">
+          <div class="kicker">Reading Momentum</div>
+          <div class="momentum-stats" id="momentumStats"></div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="card chart-card">
+          <h3>Genre Distribution</h3>
+          <p class="muted">Automatically normalized via Libris genre taxonomy.</p>
+          <div id="genreBars" class="bar-list"></div>
+        </div>
+
+        <div class="card chart-card">
+          <h3>Monthly Pages Read (2026)</h3>
+          <p class="muted">Session-logged reading volume across recent months.</p>
+          <div id="monthlyChart" class="monthly-chart"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: QUOTES & NOTES -->
+    <section id="tab-quotes" class="tab-panel">
+      <div class="quotes-top">
+        <div>
+          <h2>Saved Quotes &amp; Marginalia</h2>
+          <p class="muted">Curated passages linked to books in your library.</p>
+        </div>
+        <div class="filter-pills">
+          <button class="pill active" id="quotesAllBtn">All Quotes</button>
+          <button class="pill" id="quotesFavBtn">★ Favorites</button>
+        </div>
+      </div>
+      <div id="quotesGrid" class="quotes-grid"></div>
+    </section>
+  </main>
+
+  <!-- BOOK DETAIL MODAL -->
+  <div id="detailModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="detailModal"></div>
+    <div class="modal-panel detail-panel">
+      <button class="modal-close" data-close="detailModal" aria-label="Close">×</button>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <!-- ADD BOOK MODAL -->
+  <div id="addBookModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="addBookModal"></div>
+    <div class="modal-panel">
+      <button class="modal-close" data-close="addBookModal" aria-label="Close">×</button>
+      <div class="kicker">Catalog New Volume</div>
+      <h2>Add Book to Libris</h2>
+      <form id="addBookForm" class="form-grid">
+        <div class="field">
+          <label for="newTitle">Title *</label>
+          <input id="newTitle" required placeholder="e.g. Designing Data-Intensive Applications" />
+        </div>
+        <div class="field">
+          <label for="newAuthor">Author *</label>
+          <input id="newAuthor" required placeholder="e.g. Martin Kleppmann" />
+        </div>
+        <div class="field">
+          <label for="newIsbn">ISBN-10 or ISBN-13 (live checksum)</label>
+          <input id="newIsbn" placeholder="e.g. 978-1-4493-7332-0" />
+          <div id="isbnHint" class="field-hint">Optional — validated with live ISBN-10/13 checksum</div>
+        </div>
+        <div class="field">
+          <label for="newGenre">Genre (auto-normalized)</label>
+          <input id="newGenre" placeholder="e.g. sci-fi, Fiction / Fantasy / Epic, computer science" />
+          <div id="genreHint" class="field-hint">Maps noisy API strings to standard Libris categories</div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="newStatus">Reading Status</label>
+            <select id="newStatus">
+              <option value="Want to Read">Want to Read</option>
+              <option value="Currently Reading">Currently Reading</option>
+              <option value="Finished">Finished</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="newPages">Total Pages</label>
+            <input id="newPages" type="number" min="1" max="5000" value="320" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="newNotes">Notes</label>
+          <textarea id="newNotes" rows="2" placeholder="Why this book is on your shelf..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-ghost" data-close="addBookModal">Cancel</button>
+          <button type="submit" class="btn-primary">Save to Library</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

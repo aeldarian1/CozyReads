@@ -72,7 +72,7 @@ export async function GET(request: NextRequest) {
       return new NextResponse(csv, {
         headers: {
           'Content-Type': 'text/csv',
-          'Content-Disposition': `attachment; filename="cozyreads-library-${new Date().toISOString().split('T')[0]}.csv"`,
+          'Content-Disposition': `attachment; filename="libris-library-${new Date().toISOString().split('T')[0]}.csv"`,
         },
       });
     } else if (format === 'json') {
@@ -131,7 +131,7 @@ export async function GET(request: NextRequest) {
 
       return NextResponse.json(exportData, {
         headers: {
-          'Content-Disposition': `attachment; filename="cozyreads-backup-${new Date().toISOString().split('T')[0]}.json"`,
+          'Content-Disposition': `attachment; filename="libris-backup-${new Date().toISOString().split('T')[0]}.json"`,
         },
       });
     } else {

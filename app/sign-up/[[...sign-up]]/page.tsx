@@ -6,7 +6,7 @@ export default function SignUpPage() {
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold text-amber-900 dark:text-amber-100 mb-2">
-            Join CozyReads
+            Join Libris
           </h1>
           <p className="text-amber-700 dark:text-amber-300">
             Create your account to start building your library

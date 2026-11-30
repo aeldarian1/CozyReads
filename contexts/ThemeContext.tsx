@@ -16,7 +16,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     // Load theme from localStorage
-    const savedTheme = localStorage.getItem('cozyreads-theme') as Theme;
+    const savedTheme = localStorage.getItem('libris-theme') as Theme;
     if (savedTheme) {
       setTheme(savedTheme);
       document.documentElement.setAttribute('data-theme', savedTheme);
@@ -26,7 +26,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const toggleTheme = () => {
     const newTheme = theme === 'light' ? 'dark' : 'light';
     setTheme(newTheme);
-    localStorage.setItem('cozyreads-theme', newTheme);
+    localStorage.setItem('libris-theme', newTheme);
     document.documentElement.setAttribute('data-theme', newTheme);
   };
 

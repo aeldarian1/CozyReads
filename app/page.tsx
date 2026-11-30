@@ -126,7 +126,7 @@ function HomeContent() {
 
   // Load view mode preference from localStorage
   useEffect(() => {
-    const savedViewMode = localStorage.getItem('cozyreads-view-mode');
+    const savedViewMode = localStorage.getItem('libris-view-mode');
     if (savedViewMode === 'grid' || savedViewMode === 'bookshelf') {
       setViewMode(savedViewMode);
     }
@@ -135,7 +135,7 @@ function HomeContent() {
   // Save view mode preference to localStorage
   const handleViewChange = (newView: ViewMode) => {
     setViewMode(newView);
-    localStorage.setItem('cozyreads-view-mode', newView);
+    localStorage.setItem('libris-view-mode', newView);
   };
 
   // Keep only the filters not yet handled by the API endpoint.

@@ -1041,7 +1041,7 @@ async function fetchWithRetry(url: string, retries = 3, delay = 800): Promise<Re
     try {
       const response = await fetch(url, {
         headers: {
-          'User-Agent': 'CozyReads/1.0 (Book enrichment service)',
+          'User-Agent': 'Libris/1.0 (Book enrichment service)',
         },
         // Add timeout
         signal: AbortSignal.timeout(10000), // 10 second timeout

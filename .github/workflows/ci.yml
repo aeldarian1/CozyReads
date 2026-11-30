@@ -39,6 +39,6 @@ jobs:
       - name: Production Next.js build
         run: npm run build
         env:
-          DATABASE_URL: postgresql://user:password@localhost:5432/cozyreads
+          DATABASE_URL: postgresql://user:password@localhost:5432/libris
           NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_test_Y296eXJlYWRzLmNsZXJrLmFjY291bnRzLmRldiQ
           CLERK_SECRET_KEY: sk_test_mock_secret
