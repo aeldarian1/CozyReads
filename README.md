@@ -18,10 +18,10 @@
 
 - **Bookshelf & Cover Grid Views:** Switch between interactive book spine shelves, cover grids, series ordering, custom collections, and a Three.js 3D bookshelf (`@react-three/fiber` & `@react-three/drei`).
 - **Book Discovery & Metadata Enrichment:** Search Google Books and Open Library APIs, extract cover color palettes through a domain-allowlisted image proxy (`/api/proxy-image`), and normalize heterogeneous API genres into a clean taxonomy (`lib/genre-mapper.ts`).
-- **Goodreads & Generic CSV Import / Export:** Automatic CSV header detection (`lib/csv-format-detector.ts`), strict **ISBN-10 / ISBN-13 checksum validation** (`lib/validation.ts`), duplicate detection, and import history tracking.
+- **Goodreads & Generic CSV Import / Export:** Automatic CSV header detection (`lib/csv-format-detector.ts`), strict **ISBN-10 / ISBN-13 checksum validation** (`lib/validation.ts`), duplicate detection, and import history logging.
 - **Reading Analytics, Goals & Streaks:** Log reading sessions, monitor reading speed, track annual book/page goals, daily streaks, and interactive Recharts visualizations.
 - **Quotes & Margin Notes:** Capture book-linked quotes with page numbers, personal notes, and favorites filtering.
-- **Production Security & Performance:** Per-user tenant isolation via Clerk auth + composite PostgreSQL indexes (`@@index([userId, ...])`), strict Zod v4 schema validation, DOMPurify sanitization, and API rate limiting.
+- **Multi-Tenant Data Isolation:** Per-user scoping via Clerk auth + composite PostgreSQL indexes (`@@index([userId, ...])`) and strict Zod v4 input validation (`lib/schemas.ts`).
 
 ---
 
@@ -33,7 +33,7 @@
 | **3D & Visualization** | Three.js (`@react-three/fiber`, `@react-three/drei`), Recharts |
 | **State & Data Fetching** | TanStack Query v5, Fuse.js (fuzzy search), PapaParse |
 | **Backend & Database** | Next.js Route Handlers (25 REST endpoints), Prisma 6, PostgreSQL, Zod v4 |
-| **Authentication & Security** | Clerk (`@clerk/nextjs`), `isomorphic-dompurify`, domain-allowlisted cover proxy |
+| **Authentication & Security** | Clerk (`@clerk/nextjs`), domain-allowlisted cover image proxy |
 | **Quality & Deployment** | Jest + Testing Library, TypeScript strict checking, GitHub Actions CI (Node 22 LTS), Docker, GitHub Pages Demo |
 
 ---
@@ -62,7 +62,7 @@ npx prisma db push
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Open `http://localhost:3000`. Sample CSV datasets for testing import flows are included in `prisma/samples/`.
 
 ### Docker
 
@@ -92,22 +92,17 @@ npm run build
 ```text
 libris/
 ├── app/                   # Next.js App Router pages (/, /goals, /series, /statistics, /settings) & 25 API routes
-├── components/            # Modular UI components (3D bookshelf, modals, analytics, collections, search)
-├── contexts/              # React contexts (theme, toast, library state)
-├── lib/                   # Domain utilities (Prisma client, Zod schemas, ISBN validation, genre mapper, CSV parser)
-├── prisma/                # PostgreSQL schema with composite user-scoped indexes
+├── components/            # UI components (3D bookshelf, modals, analytics, collections, navigation, search)
+├── contexts/              # React contexts (theme, toast, dialog)
+├── lib/                   # Domain modules (Prisma client, Zod schemas, ISBN validation, genre mapper, CSV parser, hooks)
+├── prisma/                # PostgreSQL schema with composite indexes, seed SQL & sample CSVs
+├── types/                 # Shared TypeScript interfaces
 ├── __tests__/             # Jest unit test suite
-├── docs/                  # Interactive GitHub Pages Live Demo (index.html) + engineering guides
+├── docs/                  # Self-contained GitHub Pages Live Demo (index.html, styles.css, app.js)
 ├── .github/workflows/     # GitHub Actions CI (Node 22 LTS: type-check, Jest, Next.js build)
-└── Dockerfile             # Production container build
+├── Dockerfile             # Production container build
+└── docker-compose.yml     # Local PostgreSQL 16 + app stack
 ```
-
----
-
-## Documentation
-
-Engineering guides in [`docs/`](docs/):
-- [Architecture Overview](docs/ARCHITECTURE.md) · [REST API Reference](docs/API.md) · [Development](docs/DEVELOPMENT.md) · [Deployment](docs/DEPLOYMENT.md) · [Testing](docs/TESTING.md) · [Performance](docs/PERFORMANCE.md) · [Accessibility](docs/ACCESSIBILITY.md)
 
 ---
 
