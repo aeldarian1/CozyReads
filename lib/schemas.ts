@@ -21,7 +21,7 @@ export const bookSchema = z.object({
   isbn: z
     .string()
     .optional()
-    .refine((isbn) => !isbn || validateISBN(isbn), {
+    .refine((isbn) => !isbn || validateISBN(isbn).valid, {
       message: 'Invalid ISBN format. Please enter a valid ISBN-10 or ISBN-13',
     }),
   genre: z.string().max(100).optional(),

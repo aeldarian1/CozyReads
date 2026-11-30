@@ -66,3 +66,5 @@ dev.db
 
 # clerk configuration (can include secrets)
 /.clerk/
+clerk.lock
+*.code-workspace
