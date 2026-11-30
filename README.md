@@ -34,14 +34,14 @@
 | **State & Data Fetching** | TanStack Query v5, Fuse.js (client-side fuzzy search), PapaParse |
 | **Backend & Database** | Next.js Route Handlers (25 REST endpoints), Prisma 6, PostgreSQL, Zod v4 |
 | **Authentication & Security** | Clerk (`@clerk/nextjs`), `isomorphic-dompurify`, domain-allowlisted cover proxy |
-| **Quality & Deployment** | Jest + Testing Library, TypeScript strict checking, GitHub Actions CI (Node 20 & 22), Docker, Vercel |
+| **Quality & Deployment** | Jest + Testing Library, TypeScript strict checking, GitHub Actions CI (Node 22 LTS), Docker, Vercel |
 
 ---
 
 ## Quick Start
 
 ### Prerequisites
-- **Node.js 20+** and **npm**
+- **Node.js 22+** and **npm**
 - **PostgreSQL** database (local, Docker, or hosted such as Neon/Supabase)
 - **Clerk** account keys (`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` & `CLERK_SECRET_KEY`)
 
